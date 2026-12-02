@@ -56,7 +56,7 @@ ARG APT_SNAPSHOT=20261104T212339Z
 # image はその時点を /etc/apt/sources.list.d/debian.sources に書いている。
 # Dependabot は tag と digest を一緒に上げるが、上の 2 つの ARG は上げない。
 # だからその PR は、同じ枝で bin/pin-chromium.mjs を走らせるまで、下の snapshot の確かめで落ちる。
-FROM debian:bookworm-20261104-slim@sha256:734a72b3d6142a71993b4bc580ca01d8ca687f77a2c422d96a961d3376b179bc AS base
+FROM debian:bookworm-20261123-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e AS base
 
 ARG CHROMIUM_VERSION
 ARG APT_SNAPSHOT
