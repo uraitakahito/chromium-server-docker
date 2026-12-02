@@ -41,6 +41,12 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
           cache-dependency-path: docs-site/package-lock.json
+      # docs-site/package-lock.json に、公開から 72 時間に満たない版が無いか（CAPTURE-519）。npm ci は lock の版を照らさないので、入れる前に見る。
+      # 中身は capture-scripts の .github/actions/npm-lock-age（node の組み込みだけ・registry に届かなければ落ちる）。
+      - name: npm の lock に 72 時間未満の版が無いか
+        uses: uraitakahito/capture-scripts/.github/actions/npm-lock-age@8ef6abd0257aba304a3fc007cb6806fc83c05a10 # main
+        with:
+          lockfiles: docs-site/package-lock.json
       - run: npm ci
       - run: npx astro build
       - uses: actions/upload-pages-artifact@v5
