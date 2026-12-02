@@ -1,0 +1,36 @@
+// roster（uraitakahito/roster）の担当が push するときの設定。書いていない欄は既定のまま。
+{
+  // roster push が、push の前に流す確かめ（書き方は roster の docs-site の設定のページの「push の前の確かめ」）。
+  // CI（actionlint.yml・hadolint.yml・shellcheck.yml・docker-build.yml の pin-helper・monitoring.yml の dashboard・docs-site.yml）の中で、通信に依らず手元で流せる物。
+  // 入れない物: docker-build.yml の smoke（image を 2 つの arch で建てる）・monitoring.yml の promtool・blackbox・compose（image か docker が要る）・docs-site.yml の lock の検査（registry）と deploy。
+  // 要る用意（worktree を作ったら、roster push の前に）: npm ci --prefix docs-site（root に package.json は無い）・PATH に actionlint・hadolint・shellcheck・jq。無いと、コードに依らず確かめが落ちる。
+  "push": {
+    "checks": [
+      {
+        "name": "actionlint",
+        "run": ["actionlint"],
+      },
+      {
+        "name": "hadolint",
+        "run": ["sh", "bin/lint-dockerfiles.sh"],
+      },
+      {
+        "name": "shellcheck",
+        "run": ["sh", "bin/lint-shell.sh"],
+      },
+      {
+        "name": "pin-helper",
+        "run": ["node", "--test", "bin/*.test.mjs"],
+      },
+      {
+        // monitoring.yml の「Dashboard JSON shape」と同じ式。
+        "name": "dashboard",
+        "run": ["jq", "-e", ".uid == \"chromium\" and .id == null and (.panels | length) > 0 and (.templating.list | map(.name) | index(\"instance\")) != null", "monitoring/grafana/dashboards/chromium.json"],
+      },
+      {
+        "name": "site",
+        "run": ["npm", "--prefix", "docs-site", "run", "build"],
+      },
+    ],
+  },
+}
