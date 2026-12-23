@@ -6,9 +6,23 @@
     "overrides: 上流がまだ脆弱な系列に固定している物を、直った系列へ持ち上げる。",
     "@expressive-code/core > postcss-nested: core 0.44.2 は ^6.0.1 を求める。",
     "その 6 が連れてくる postcss-selector-parser 6 は、",
-    "GHSA-rj75-hqrm-r3gf (moderate、7.1.6 で修正) に当たる。6.x に直った版は無い。",
+    "GHSA-rj75-hqrm-r3gf (moderate、7.1.6 で修正) に当たる。足した時は 6.x に直った版が無かった。",
     "7 にしても、docs は同じ出力 (CSS と HTML) で build できる。",
-    "@expressive-code/core が postcss-nested 7 以上を求めるようになったら消す。"
+    "その後 6.x にも直った版が出て (6.1.5。GHSA-67xj-gfww-g738 は 6.1.6)、core も 0.44.3 から ^7.0.2 を求める。",
+    "なので消してよい。消す時は、docs の build の出力が変わらないかを比べる。",
+    "",
+    "css-what: svgo 4.1.0 (今の最新) と、それが連れてくる css-select 6.0.0 が ^7.0.0 を求める。7 は GHSA-4x64-245j-54h4・",
+    "GHSA-2xp8-p559-r942・GHSA-9j36-46c5-8qff (moderate、8.1.0 で修正) に当たる。7.x に直った版は無い。",
+    "求める所が 2 か所あるので、親 > 子 の入れ子でなく top-level に書く。",
+    "svgo と css-select がどちらも css-what 8.1.0 以上を求めるようになったら消す (消して npm ls css-what に 8.1.0 未満が出ない時)。",
+    "",
+    "css-select > domutils: css-select 6.0.0 が ^3.2.2 を求める。3 は GHSA-42h4-gpjh-8xhf・GHSA-67qx-9g9r-35qr (high)・",
+    "GHSA-qx47-vpjg-465w・GHSA-f3vc-4w2g-4762・GHSA-5pwf-qwq7-cwxj・GHSA-pvqx-4ghw-x6gp (moderate、4.1.0 で修正) に当たる。",
+    "3.x に直った版は無い。css-select が domutils を使うのは adapter を渡されなかった時の既定だけで、svgo は毎回自前の",
+    "adapter を渡す (svgo/lib/xast.js)。",
+    "svgo が css-select 7 以上を求めるようになったら消す (消して npm ls domutils に 4.1.0 未満が出ない時)。",
+    "",
+    "css-what と domutils を上げても、docs は同じ出力で build できる (t-fmub)。"
   ],
   "name": "chromium-server-docker-docs",
   "type": "module",
@@ -25,8 +39,12 @@
     "satteri": "^0.11.5"
   },
   "overrides": {
+    "css-what": "^8.1.0",
     "@expressive-code/core": {
       "postcss-nested": "^7.0.2"
+    },
+    "css-select": {
+      "domutils": "^4.1.0"
     }
   }
 }
