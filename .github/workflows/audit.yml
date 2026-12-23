@@ -1,0 +1,31 @@
+name: audit
+
+# docs-site の依存の既知の脆弱性を見る（web-fixtures・ts-compile-service・seaweedfs と同じ形。t-fmub）。
+#
+# 勧告は PR と関わりなく公開されるので、毎日も走らせる。この検査が無い間、docs-site の lockfile に
+# 勧告が 11 件（high を含む）在っても、どこも赤くならなかった（2026-12-24 に直した）。
+#
+# lockfile だけを読む。install はしない。npm audit には除外が無いので、名指しの勧告だけ見逃せる
+# script（bin/npm-audit.mjs）を通す。
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "27 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: node bin/npm-audit.mjs docs-site
