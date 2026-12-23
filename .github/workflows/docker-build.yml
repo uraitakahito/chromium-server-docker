@@ -79,7 +79,7 @@ jobs:
       - name: Wait for CDP and verify response
         run: |
           for i in $(seq 1 30); do
-            if curl -sf http://localhost:9222/json/version | grep -q webSocketDebuggerUrl; then
+            if version="$(curl -sf http://localhost:9222/json/version)" && grep -q webSocketDebuggerUrl <<<"$version"; then
               echo "CDP is up after ${i}s"
               curl -s http://localhost:9222/json/version
               exit 0
@@ -119,8 +119,8 @@ jobs:
             node=$(curl -sf http://localhost:9100/metrics | grep '^node_memory_MemTotal_bytes ' || true)
             procs=$(curl -sf http://localhost:9256/metrics | grep '^namedprocess_namegroup_num_procs' || true)
             if [ -n "$node" ] \
-              && printf '%s\n' "$procs" | grep -q 'groupname="chromium-browser"} 1$' \
-              && printf '%s\n' "$procs" | grep -q 'groupname="chromium-renderer"} '; then
+              && grep -q 'groupname="chromium-browser"} 1$' <<<"$procs" \
+              && grep -q 'groupname="chromium-renderer"} ' <<<"$procs"; then
               printf '%s\n' "$node" "$procs"
               echo "exporters answer after ${i}s: node_exporter on :9100, process-exporter on :9256 (browser=1, renderer present)"
               exit 0
