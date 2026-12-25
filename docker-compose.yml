@@ -57,6 +57,15 @@ services:
       context: .
       dockerfile: docker/Dockerfile
       target: production
+    # build のメモリ。container-compose 1.3.1 は build のたびに、この memory を Apple Container の
+    # builder（buildkit の container。`container build` と分け合う 1 つ）に渡し、書かないと 2048MB を
+    # 渡す。builder は、頼まれたメモリが今と違うと作り直される —— build の cache が消え、ほかで
+    # 走っている build が落ちる。だから手元の builder と同じ 4096MB を書く。この欄は起動の上限にも
+    # なるが、mem_limit が勝つので起動は今までどおり 4gb。cpus は書かない（build は CPU 2 つのまま）。
+    deploy:
+      resources:
+        limits:
+          memory: 4096MB
     mem_limit: 4gb
     ports:
       - "127.0.0.1:9222:9222"   # socat 越しの CDP（bin/cdp.sh）。9100 / 9256 は publish しない。
