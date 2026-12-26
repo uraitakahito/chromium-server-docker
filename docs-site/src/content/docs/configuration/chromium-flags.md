@@ -26,6 +26,23 @@ container run \
   ...
 ```
 
+## Add flags without a custom file
+
+`start-chromium.sh` appends the flags in the environment variable
+`CHROMIUM_EXTRA_ARGS` (space-separated) after those of the `.conf`. It is for
+test rigs that need one flag more than production — the e2e stack of BrowserHive
+uses it to have Chromium treat its fixture origins as secure
+(`--unsafely-treat-insecure-origin-as-secure=…`), so that a page there can
+register a service worker. Unset or empty, the flags are those of the `.conf`.
+Each flag must be a single word: the script splits the value on spaces.
+
+```yaml
+services:
+  chromium:
+    environment:
+      CHROMIUM_EXTRA_ARGS: "--unsafely-treat-insecure-origin-as-secure=http://fixtures.example:8080"
+```
+
 ## Flag reference
 
 | Flag | Why |

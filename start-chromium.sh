@@ -5,6 +5,8 @@
 #
 # 環境変数:
 #   CHROMIUM_CONFIG: 設定ファイルのパス（必須）
+#   CHROMIUM_EXTRA_ARGS: 設定ファイルの flag の後ろに足す flag（任意。空白で区切る）。
+#     試験の台が、本番の conf を変えずに flag を足すため（例: e2e が fixtures の origin を secure と扱わせる）
 #
 # CDP を localhost だけにして socat を挟む理由と、autolaunch でなく dbus-run-session を使う理由:
 #   https://uraitakahito.github.io/chromium-server-docker/configuration/cdp/
@@ -26,6 +28,9 @@ fi
 
 # 設定ファイルからオプションを読む（コメントと空行は除く）
 CHROMIUM_ARGS=$(grep -v '^[[:space:]]*#' "${CONFIG_FILE}" | grep -v '^[[:space:]]*$' | tr '\n' ' ')
+if [[ -n "${CHROMIUM_EXTRA_ARGS:-}" ]]; then
+    CHROMIUM_ARGS="${CHROMIUM_ARGS} ${CHROMIUM_EXTRA_ARGS}"
+fi
 
 echo "Starting Chromium with config: ${CONFIG_FILE}"
 echo "Arguments: ${CHROMIUM_ARGS}"
