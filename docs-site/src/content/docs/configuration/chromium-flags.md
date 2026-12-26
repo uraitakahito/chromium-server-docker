@@ -34,7 +34,9 @@ test rigs that need one flag more than production — the e2e stack of BrowserHi
 uses it to have Chromium treat its fixture origins as secure
 (`--unsafely-treat-insecure-origin-as-secure=…`), so that a page there can
 register a service worker. Unset or empty, the flags are those of the `.conf`.
-Each flag must be a single word: the script splits the value on spaces.
+Each flag must be a single word with no glob characters (`*`, `?`, `[`): the script
+expands the value unquoted, so the shell splits it on spaces and would expand a glob
+against the files of the working directory.
 
 ```yaml
 services:
