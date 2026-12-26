@@ -24,6 +24,21 @@ container run \
   ...
 ```
 
+## 独自のファイル無しで flag を足す
+
+`start-chromium.sh` は、環境変数 `CHROMIUM_EXTRA_ARGS`（空白で区切る）の flag を、`.conf` の flag の後ろに足す。
+本番より flag を 1 つ多く要る試験の台のためで、BrowserHive の e2e のスタックは、これで Chromium に
+fixtures の origin を secure と扱わせる（`--unsafely-treat-insecure-origin-as-secure=…`。そこのページが
+service worker を登録できるように）。無いか空なら、flag は `.conf` のとおり。script は値を引用符なしで展開するので、shell が空白で分け、glob の字
+（`*`・`?`・`[`）があれば作業の directory の file に展開する。1 つの flag は、空白も glob の字も含まない 1 語でなければならない。
+
+```yaml
+services:
+  chromium:
+    environment:
+      CHROMIUM_EXTRA_ARGS: "--unsafely-treat-insecure-origin-as-secure=http://fixtures.example:8080"
+```
+
 ## flag リファレンス
 
 | Flag | 理由 |
