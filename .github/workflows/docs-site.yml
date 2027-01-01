@@ -44,7 +44,7 @@ jobs:
       # docs-site/package-lock.json に、公開から 72 時間に満たないバージョンが無いか（CAPTURE-519）。npm ci は lock のバージョンを照らさないので、入れる前に見る。
       # 中身は capture-scripts の .github/actions/npm-lock-age（node の組み込みだけ・registry に届かなければ落ちる）。
       - name: npm の lock に 72 時間未満のバージョンが無いか
-        uses: uraitakahito/capture-scripts/.github/actions/npm-lock-age@8ef6abd0257aba304a3fc007cb6806fc83c05a10 # main
+        uses: uraitakahito/capture-scripts/.github/actions/npm-lock-age@a4b01f8a326f5c7bb8ef25babb9b096b2a5e4c47 # main
         with:
           lockfiles: docs-site/package-lock.json
       - run: npm ci
