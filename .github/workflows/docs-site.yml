@@ -3,7 +3,7 @@ name: docs-site
 # docs-site/ の Astro + Starlight の docs を build して、GitHub Pages に公開する。
 #   - pull_request: build だけ（読み取りだけの確かめで、deploy はしない）。
 #   - release の tag（v*）の push、または tag の上の手動の起動: build して Pages に deploy する。
-#     だから公開される docs は、release した版の物になる。main への push では公開しない。
+#     だから公開される docs は、release したバージョンの物になる。main への push では公開しない。
 #     github-pages の環境は、v* の tag からの deploy だけを許す
 #     （gh workflow run docs-site.yml --ref vX.Y.Z）。
 # 最初に 1 回、Settings -> Pages -> Source を "GitHub Actions" にして有効にする。
@@ -41,9 +41,9 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
           cache-dependency-path: docs-site/package-lock.json
-      # docs-site/package-lock.json に、公開から 72 時間に満たない版が無いか（CAPTURE-519）。npm ci は lock の版を照らさないので、入れる前に見る。
+      # docs-site/package-lock.json に、公開から 72 時間に満たないバージョンが無いか（CAPTURE-519）。npm ci は lock のバージョンを照らさないので、入れる前に見る。
       # 中身は capture-scripts の .github/actions/npm-lock-age（node の組み込みだけ・registry に届かなければ落ちる）。
-      - name: npm の lock に 72 時間未満の版が無いか
+      - name: npm の lock に 72 時間未満のバージョンが無いか
         uses: uraitakahito/capture-scripts/.github/actions/npm-lock-age@8ef6abd0257aba304a3fc007cb6806fc83c05a10 # main
         with:
           lockfiles: docs-site/package-lock.json

@@ -7,7 +7,7 @@
 // 読んで、下の IGNORED_GHSAS に無い勧告が 1 件でも在れば exit 1 にする。重さは問わない
 // (`--audit-level=low` と同じく、通るのは 0 件だけ)。install は要らない (lockfile を読む)。
 //
-// 見逃してよいのは、直った版が無く、この repo に届かない勧告だけ。足すときは pnpm の
+// 見逃してよいのは、直ったバージョンが無く、この repo に届かない勧告だけ。足すときは pnpm の
 // ignoreGhsas と同じく、理由と外す条件を隣に書く。外す条件を満たしたら、行を消しても
 // この script が exit 0 になることを確かめて消す。
 import { execFileSync } from "node:child_process";

@@ -2,7 +2,7 @@
 //
 // 3 つの層を順に見る:
 //   1. host の loopback に publish したポート: Prometheus・Grafana・CDP。
-//      さらに、CDP の先の Chromium が docker/Dockerfile の固定した版であること
+//      さらに、CDP の先の Chromium が docker/Dockerfile の固定したバージョンであること
 //   2. Prometheus の scrape の target が全部 `up` であること（スタックの中の DNS 名が引ける）。
 //      さらに、chromium-* の job の instance がポートを外したコンテナの名前であること
 //      （dashboard の $instance の変数と rule の summary がこれに頼る）

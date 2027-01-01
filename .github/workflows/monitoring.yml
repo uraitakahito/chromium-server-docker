@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # docker-compose.yml と同じ image の版にして、promtool を、
+      # docker-compose.yml と同じ image のバージョンにして、promtool を、
       # これらのファイルを読む Prometheus に揃える。
       # prometheus.yml の rule_files の glob が実行時と同じに解決するように、
       # /etc/prometheus に mount する。

@@ -28,14 +28,14 @@
 #
 
 # ---------------------------------------------------------------------------
-# 固定した版（docs: configuration/chromium-version）
+# 固定したバージョン（docs: configuration/chromium-version）
 # ---------------------------------------------------------------------------
 # Chromium とほかの apt の package は全部、この 2 つの値で固定する。
 # `node bin/pin-chromium.mjs --write` が 2 つを一緒に書く。片方だけを編集しない。
 #
-#   CHROMIUM_VERSION : chromium・chromium-common・chromium-sandbox の Debian の版。
-#                      下の install がこの版を名指すので、
-#                      この版を載せていない snapshot では build が落ちる。
+#   CHROMIUM_VERSION : chromium・chromium-common・chromium-sandbox の Debian のバージョン。
+#                      下の install がこのバージョンを名指すので、
+#                      このバージョンを載せていない snapshot では build が落ちる。
 #   APT_SNAPSHOT     : apt が全部の package を読む snapshot.debian.org の時点。
 #                      base image 自身の snapshot の時点より前ではいけない。
 #                      `base` の最初の RUN がそれを確かめる。
@@ -123,7 +123,7 @@ RUN groupadd --system chromium && \
 # 実行時の package。apt が snapshot を読むのが 1 回で済むように、1 つの RUN にまとめる。
 #
 # chromium・chromium-common・chromium-sandbox: Debian の chromium（stable の channel）を、
-# CHROMIUM_VERSION に固定して入れる。chromium は、まったく同じ版の chromium-common に依存する。
+# CHROMIUM_VERSION に固定して入れる。chromium は、まったく同じバージョンの chromium-common に依存する。
 # クライアントが CDP で chromium を駆動する。ここで別の Chromium を download する物は無い。
 #
 # fonts-*: 中国語・日本語・アラビア語・ヘブライ語・タイ語と、ほかのいくつかの文字。
@@ -177,7 +177,7 @@ COPY --chmod=755 start-chromium.sh /app/start-chromium.sh
 #   node_exporter    (:9100)  VM / OS の値（cpu・meminfo・load・fs・net・processes）
 #   process-exporter (:9256)  process の群ごとの値。chromium の --type で群に分ける
 #
-# 版と sha256 は docker/exporters.sha256 に在る（4 行: exporter 2 つ × amd64・arm64）。
+# バージョンと sha256 は docker/exporters.sha256 に在る（4 行: exporter 2 つ × amd64・arm64）。
 # ARG の既定値とその 4 行を一緒に上げる。
 # Dependabot は GitHub の release の asset を追わないので、これは手で行う ——
 # 手順は docs の configuration/metrics のページに在る。

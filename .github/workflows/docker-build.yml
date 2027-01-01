@@ -18,7 +18,7 @@ permissions:
   contents: read
 
 jobs:
-  # 版を固定する helper（bin/pin-chromium.mjs）の純粋な部分の試験と、
+  # バージョンを固定する helper（bin/pin-chromium.mjs）の純粋な部分の試験と、
   # docker/Dockerfile の大きさの見張り（bin/dockerfile-size.test.mjs）。
   # snapshot.debian.org と話す部分は、helper そのものを走らせて確かめる
   # （docs: configuration/chromium-version）。
@@ -39,7 +39,7 @@ jobs:
   # どちらも native で動く（ubuntu-24.04-arm は public のリポジトリなら無料）ので、QEMU は使わない。
   # 両方を建てることで、次のことも確かめられる:
   # APT_SNAPSHOT の時点の snapshot が、arch ごとに CHROMIUM_VERSION を載せていること。
-  # Debian の security の upload の後の数時間は、2 つの arch で載っている版が食い違うことがある。
+  # Debian の security の upload の後の数時間は、2 つの arch で載っているバージョンが食い違うことがある。
   #
   # 凍結ユニット（attic/development/・attic/debug/）は、ここでは意図して build しない ——
   # attic の各ディレクトリの README.md を参照。
@@ -91,8 +91,8 @@ jobs:
 
       # docker/Dockerfile の固定は、利用者が読む
       # （browserhive のスタックの点検は、自分の /status をこれに照らす）。
-      # だから image は、ちょうどその版を答えなければならない:
-      # 中では Debian の package の版を、CDP では上流の版を。
+      # だから image は、ちょうどそのバージョンを答えなければならない:
+      # 中では Debian の package のバージョンを、CDP では上流のバージョンを。
       - name: Verify the Chromium version against the pin
         run: |
           pinned="$(sed -n 's/^ARG CHROMIUM_VERSION=\(.*\)$/\1/p' docker/Dockerfile)"
@@ -104,7 +104,7 @@ jobs:
           [ "$got" = "$want" ] || { echo "CDP reports $got, but docker/Dockerfile pins $want" >&2; exit 1; }
 
       # build を比べるため: 同じ固定なら、両方の arch でも、建て直すたびでも、
-      # 同じ package の版にならなければならない。
+      # 同じ package のバージョンにならなければならない。
       - name: List the installed packages
         run: docker exec smoke dpkg-query -W -f="\${Package} \${Version}\n"
 

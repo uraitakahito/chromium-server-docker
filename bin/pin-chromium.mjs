@@ -2,12 +2,12 @@
 // pin-chromium.mjs —— docker/Dockerfile の CHROMIUM_VERSION と APT_SNAPSHOT を選ぶ。
 //
 // image は apt の package を全部、APT_SNAPSHOT の時点の snapshot.debian.org から入れ、
-// chromium・chromium-common・chromium-sandbox は、ちょうど CHROMIUM_VERSION の版を入れる。
+// chromium・chromium-common・chromium-sandbox は、ちょうど CHROMIUM_VERSION のバージョンを入れる。
 // このスクリプトは 2 つの値を一緒に選ぶ:
 //
-//   1. 版: base image の codename の最新の chromium（bookworm なら `~deb12u…`）、
-//      またはコマンドラインで渡された版
-//   2. 時点: image を建てる全部の arch の索引にその版が載っている、
+//   1. バージョン: base image の codename の最新の chromium（bookworm なら `~deb12u…`）、
+//      またはコマンドラインで渡されたバージョン
+//   2. 時点: image を建てる全部の arch の索引にそのバージョンが載っている、
 //      いちばん早い debian-security の取り込み。
 //      ただし、base image 自身の snapshot の時点より前ではないもの。
 //      その時点は tag の日付の 00:00 とは限らない（bookworm-20261104-slim は 21:23:39）ので、
@@ -21,8 +21,8 @@
 //
 // 使い方:
 //   node bin/pin-chromium.mjs                  # いまの固定と、変えるならどうなるかを出す
-//   node bin/pin-chromium.mjs --write          # 最新の版を docker/Dockerfile に書く
-//   node bin/pin-chromium.mjs --write <ver>    # 渡した Debian の版を書く
+//   node bin/pin-chromium.mjs --write          # 最新バージョンを docker/Dockerfile に書く
+//   node bin/pin-chromium.mjs --write <ver>    # 渡した Debian のバージョンを書く
 //
 // Node 22 以上（fetch）と、PATH の上の `xz` が要る: snapshot は Packages.xz しか配らない。
 // docs: configuration/chromium-version。
@@ -35,7 +35,7 @@ const SNAPSHOT = "https://snapshot.debian.org";
 const REGISTRY = "https://registry-1.docker.io";
 /** image を建てる arch: Apple Container では arm64、CI では amd64。 */
 export const ARCHES = ["amd64", "arm64"];
-/** Dockerfile が CHROMIUM_VERSION の版で入れる package。 */
+/** Dockerfile が CHROMIUM_VERSION のバージョンで入れる package。 */
 export const PACKAGES = ["chromium", "chromium-common", "chromium-sandbox"];
 /** codename ごとの、Debian の stable の更新の接尾辞。例: 156.0.8078.73-1~deb12u1。 */
 export const SUFFIX = { bookworm: "~deb12u", trixie: "~deb13u" };
@@ -69,16 +69,16 @@ export function writePin(text, { version, snapshot }) {
     .replace(/^ARG APT_SNAPSHOT=\S+$/m, () => `ARG APT_SNAPSHOT=${snapshot}`);
 }
 
-/** Debian の版の上流の部分: 156.0.8078.73-1~deb12u1 → 156.0.8078.73。 */
+/** Debian のバージョンの上流の部分: 156.0.8078.73-1~deb12u1 → 156.0.8078.73。 */
 export const upstreamOf = (debianVersion) => debianVersion.split("-")[0];
 
-/** snapshot.debian.org は版を新しい順に並べるので、接尾辞を持つ最初の版を取る。 */
+/** snapshot.debian.org はバージョンを新しい順に並べるので、接尾辞を持つ最初のバージョンを取る。 */
 export const newestFor = (versions, suffix) => versions.find((v) => v.includes(suffix));
 
 /** snapshot の時点のうち、いちばん遅いもの（YYYYMMDDTHHMMSSZ は文字列のまま比べられる）。 */
 export const latest = (times) => [...times].sort().at(-1);
 
-/** Packages の索引のテキストから作る、package の名前 → 版の集合。 */
+/** Packages の索引のテキストから作る、package の名前 → バージョンの集合。 */
 export function versionsIn(packagesText, names) {
   const wanted = new Set(names);
   const found = new Map();
