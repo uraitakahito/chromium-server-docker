@@ -153,7 +153,7 @@ RUN apt-get update && \
 #
 # socat が要る理由:
 #   Chromium の --remote-debugging-address=0.0.0.0 は、security の理由で、
-#   最近の版では無効になったか消された。Chromium の開発陣は、この flag について
+#   最近のバージョンでは無効になったか消された。Chromium の開発陣は、この flag について
 #   "presents a security issue and should not be used" と述べ、
 #   "no plans to implement it in the new headless mode." としている。
 #

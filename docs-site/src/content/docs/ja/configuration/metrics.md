@@ -94,7 +94,7 @@ smoke job は amd64 のイメージに対して Docker で同じ 3 つを確か�
 `process-exporter` にこの曖昧さは無い。コンテナの PID namespace に属する `/proc` の
 entry だけを読む。
 
-## exporter の版を上げる
+## exporter のバージョンを上げる
 
 Dependabot は GitHub の release asset を追わないので、上げるのは手作業になる:
 

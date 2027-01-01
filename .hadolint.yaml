@@ -1,7 +1,7 @@
 ignored:
-  # DL3008 は、apt の package の全部に版を求める。版は別の形で固定している:
+  # DL3008 は、apt の package の全部にバージョンを求める。バージョンは別の形で固定している:
   # apt は全部の package を APT_SNAPSHOT の時点の snapshot.debian.org から読み、
-  # chromium・chromium-common・chromium-sandbox は CHROMIUM_VERSION の版で名指す
+  # chromium・chromium-common・chromium-sandbox は CHROMIUM_VERSION のバージョンで名指す
   # （docker/Dockerfile、docs: configuration/chromium-version）。
   # ほかの package まで名指すと、上げるたびに変える行が増えるだけで、固定は何も強くならない。
   - DL3008

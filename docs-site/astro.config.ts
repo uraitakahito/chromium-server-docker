@@ -67,7 +67,7 @@ export default defineConfig({
             },
             {
               label: "Chromium version",
-              translations: { ja: "Chromium の版" },
+              translations: { ja: "Chromium のバージョン" },
               slug: "configuration/chromium-version",
             },
           ],

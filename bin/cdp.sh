@@ -6,7 +6,7 @@
 # chromium-server の worker と Chrome DevTools Protocol で話す。
 # npm install も、使い捨てのスクリプトも要らない。
 #
-#   ./bin/cdp.sh smoke [url]     # 版を出し、ページを開き、題を出す
+#   ./bin/cdp.sh smoke [url]     # バージョンを出し、ページを開き、題を出す
 #   ./bin/cdp.sh goto <url>      # 遷移して load イベントを待つ
 #   ./bin/cdp.sh title           # document.title を出す
 #   ./bin/cdp.sh eval <expr>     # JS の式を評価して結果を出す
